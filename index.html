@@ -1,9 +1,1237 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T.N. Kannan — Senior Backend Engineer &amp; Technical Lead</title>
+  <meta name="description" content="T.N. Kannan — Senior Backend Engineer, Technical Lead &amp; Solution Architect with 18+ years of experience in PHP, Laravel, Node.js, REST APIs, AWS, Python/FastAPI, and AI/RAG systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #ccfbf1;
+      --accent-ink: #115e59;
+      --navy: #0f172a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --max-w: 1100px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: #1e293b;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-ink: #5eead4;
+      --navy: #020617;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .navbar {
+      background: rgba(11, 17, 32, 0.88);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin: 0 0 26px;
+      max-width: 66ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .photo-card {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 24px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 19px;
+      display: block;
+      background: var(--surface);
+    }
+
+    /* Highlights Strip */
+    .highlights {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .highlight-label {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-card h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .exp-company {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.94rem;
+    }
+
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exp-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .exp-list li + li {
+      margin-top: 5px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .project-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .project-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.91rem;
+    }
+
+    .project-list li + li {
+      margin-top: 5px;
+    }
+
+    /* AI Portfolio */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .ai-card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ai-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .ai-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Education & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 3px;
+    }
+
+    .edu-school {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .contact-item span.label {
+      color: var(--text-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 8px;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .hero-photo {
+        order: -1;
+      }
+      .photo-card {
+        width: 190px;
+        height: 190px;
+      }
+      .highlights {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-grid,
+      .projects-grid,
+      .ai-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 24px;
+        gap: 14px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media print {
+      .navbar, .hero-cta, .icon-btn, .copy-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section {
+        padding: 24px 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages. <br>
-Thanks,
-</p>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>T.N. Kannan</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#ai-portfolio">AI Portfolio</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & About -->
+    <section class="hero" id="about" style="border-top: none;">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Coimbatore, India &bull; Open to Backend / Tech Lead Roles</div>
+            <h1>T.N. Kannan</h1>
+            <p class="hero-role">Senior Backend Engineer &middot; Technical Lead &middot; Backend &amp; Solution Architecture</p>
+            <p class="hero-summary">
+              Backend-focused software engineering professional with 18+ years of experience in application development, technical delivery, and team coordination. Strong expertise across PHP, Laravel, CodeIgniter, Node.js, Express.js, relational and NoSQL databases, REST APIs, and third-party integrations. Experienced in technical discovery, solution design, legacy modernization, code reviews, mentoring, and production support—while building practical capabilities in Python, FastAPI, and AI-enabled applications involving LLM integration, RAG, and MCP.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="mailto:kannan.tncbe@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Email Me
+              </a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/nannusamykannan" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/kannantncbe" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <div class="photo-card">
+              <img src="assets/profile.jpg" alt="Portrait of T.N. Kannan" />
+            </div>
+          </div>
+        </div>
+
+        <div class="highlights">
+          <div class="highlight-card">
+            <div class="highlight-value">18+ Years</div>
+            <div class="highlight-label">Software Engineering Experience</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">~18 Projects</div>
+            <div class="highlight-label">Delivered End-to-End</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">~6 Years</div>
+            <div class="highlight-label">US Client Collaboration</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">Up to 5</div>
+            <div class="highlight-label">Team Members Coordinated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Technical Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Capabilities</div>
+          <h2 class="section-title">Core Technical Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Backend Engineering</h3>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">CodeIgniter</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">Slim</span>
+              <span class="tag">Symfony</span>
+              <span class="tag">Yii2</span>
+              <span class="tag">Python &amp; FastAPI (Working Knowledge)</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Architecture &amp; API Design</h3>
+            <div class="tag-list">
+              <span class="tag">Solution Design</span>
+              <span class="tag">Technical Discovery</span>
+              <span class="tag">REST API Design &amp; Development</span>
+              <span class="tag">API Integration</span>
+              <span class="tag">JWT Authentication</span>
+              <span class="tag">Legacy Modernization</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Data &amp; Messaging</h3>
+            <div class="tag-list">
+              <span class="tag">MySQL</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Laravel Horizon</span>
+              <span class="tag">AWS SQS</span>
+              <span class="tag">Database Design</span>
+              <span class="tag">Query Optimization</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="tag-list">
+              <span class="tag">AWS EC2</span>
+              <span class="tag">AWS S3</span>
+              <span class="tag">AWS Lambda</span>
+              <span class="tag">AWS SES</span>
+              <span class="tag">AWS SQS</span>
+              <span class="tag">AWS Lightsail</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">CI/CD Concepts</span>
+              <span class="tag">Deployment Coordination</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Frontend Technologies</h3>
+            <div class="tag-list">
+              <span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Angular</span>
+              <span class="tag">Vue.js</span>
+              <span class="tag">jQuery</span>
+              <span class="tag">Inertia</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>AI &amp; Emerging Technologies</h3>
+            <div class="tag-list">
+              <span class="tag">LLM Integration</span>
+              <span class="tag">Laravel AI SDK</span>
+              <span class="tag">Retrieval-Augmented Generation (RAG)</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Document Embeddings</span>
+              <span class="tag">Vector Databases</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Technical Leadership</h3>
+            <div class="tag-list">
+              <span class="tag">Technical Estimation</span>
+              <span class="tag">Code Reviews</span>
+              <span class="tag">Developer Mentoring</span>
+              <span class="tag">Team Coordination (up to 5)</span>
+              <span class="tag">Agile / Scrum</span>
+              <span class="tag">Stakeholder Communication</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Tools &amp; Delivery</h3>
+            <div class="tag-list">
+              <span class="tag">Jira</span>
+              <span class="tag">Git Branching &amp; PRs</span>
+              <span class="tag">Merge Workflows</span>
+              <span class="tag">Release Validation</span>
+              <span class="tag">Production Troubleshooting</span>
+              <span class="tag">Technical Documentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Career Timeline</div>
+          <h2 class="section-title">Professional Experience</h2>
+        </div>
+        <div class="timeline">
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Senior Software Developer</h3>
+                <div class="exp-company">Sumanas Technologies &middot; Coimbatore</div>
+              </div>
+              <span class="exp-period">June 2023 – November 2026</span>
+            </div>
+            <ul class="exp-list">
+              <li>Worked on US-client software projects involving feature enhancements, bug fixes, and ongoing application development.</li>
+              <li>Contributed to backend implementation, API-related development, database-backed workflows, and third-party integrations.</li>
+              <li>Collaborated with distributed stakeholders and developers on requirements clarification, estimation, code reviews, and delivery activities.</li>
+              <li>Participated in Git-based collaboration, deployment coordination, release validation, and production troubleshooting.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Lead Consultant (Contract)</h3>
+                <div class="exp-company">iSys Technologies &middot; Chennai</div>
+              </div>
+              <span class="exp-period">June 2020 – March 2023</span>
+            </div>
+            <ul class="exp-list">
+              <li>Contributed to client project delivery in a consulting/contract engagement.</li>
+              <li>Applied software development and technical coordination experience across implementation and delivery activities.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Freelance Developer</h3>
+                <div class="exp-company">Independent</div>
+              </div>
+              <span class="exp-period">April 2020 – June 2020</span>
+            </div>
+            <ul class="exp-list">
+              <li>Undertook freelance software development work.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Project Manager</h3>
+                <div class="exp-company">Ble Media Solutions &middot; Coimbatore</div>
+              </div>
+              <span class="exp-period">March 2020 – April 2020</span>
+            </div>
+            <ul class="exp-list">
+              <li>Held project management responsibilities.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Project Manager | Product Development Lead | Senior PHP Developer</h3>
+                <div class="exp-company">Ephron Systems &middot; Coimbatore</div>
+              </div>
+              <span class="exp-period">October 2007 – February 2020</span>
+            </div>
+            <ul class="exp-list">
+              <li>Progressed through software development, product development leadership, and project management roles over 12+ years.</li>
+              <li>Contributed to PHP application development and product delivery, spanning technical execution and team/project coordination.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Programmer</h3>
+                <div class="exp-company">Kumaran HI &middot; Madurai</div>
+              </div>
+              <span class="exp-period">January 2006 – October 2007</span>
+            </div>
+            <ul class="exp-list">
+              <li>Worked in software programming and application development.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">VB Programmer</h3>
+                <div class="exp-company">JB Soft System &middot; Chennai</div>
+              </div>
+              <span class="exp-period">August 2005 – December 2005</span>
+            </div>
+            <ul class="exp-list">
+              <li>Worked on Visual Basic programming assignments.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Project Experience -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Engineering Work</div>
+          <h2 class="section-title">Selected Project Experience</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Lead Developer</span>
+                <h3 class="project-title">MzeroA – Aviation Training LMS</h3>
+              </div>
+              <ul class="project-list">
+                <li>Developed LMS capabilities for course delivery, student enrolment, progress tracking, and certification workflows.</li>
+                <li>Migrated CRM integration to Salesforce, maintained Recurly subscription workflows, and addressed database performance issues.</li>
+                <li>Used Git branches and pull requests for code integration; monitored Jenkins jobs and validated deployments.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Angular 8</span><span class="tag">TypeScript</span><span class="tag">Salesforce</span><span class="tag">Recurly</span><span class="tag">Jenkins</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Lead Developer</span>
+                <h3 class="project-title">Check Issuing – US Check Payment Platform</h3>
+              </div>
+              <ul class="project-list">
+                <li>Modernized legacy CodeIgniter functionality in Laravel and enhanced physical and digital check-payment workflows.</li>
+                <li>Implemented and optimized queue processing with Laravel Horizon and Redis; supported releases and production troubleshooting.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">Inertia</span><span class="tag">Vue.js</span><span class="tag">Redis</span><span class="tag">Jenkins</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Lead Developer</span>
+                <h3 class="project-title">Florida Traffic School Platform</h3>
+              </div>
+              <ul class="project-list">
+                <li>Enhanced enrolment, course delivery, certificate generation, reporting, and student workflows.</li>
+                <li>Addressed vulnerabilities identified during PCI compliance assessments and added Google reCAPTCHA validation to reduce automated registrations.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Laravel</span><span class="tag">CodeIgniter</span><span class="tag">Yii2</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">REST APIs</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Backend Developer</span>
+                <h3 class="project-title">Better Credit Card – Digital Credit Card Application</h3>
+              </div>
+              <ul class="project-list">
+                <li>Supported backend API development, application enhancements, and bug fixes for an Android-focused credit-card application.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">SQS</span><span class="tag">SES</span><span class="tag">Lambda</span><span class="tag">React</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Project Development Lead</span>
+                <h3 class="project-title">Redtie V3 – Unified Communications Platform</h3>
+              </div>
+              <ul class="project-list">
+                <li>Designed database structures, developed Node.js APIs, and coordinated development tasks with junior developers.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">PHP</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">AWS Lightsail</span><span class="tag">S3</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-head">
+                <span class="project-role">Full-Stack Developer</span>
+                <h3 class="project-title">LMS Admin Portal – Python &amp; FastAPI Demo</h3>
+              </div>
+              <ul class="project-list">
+                <li>Developed a full-stack LMS administration portal with REST APIs, JWT authentication, SQLAlchemy data access, and Alembic database migrations.</li>
+                <li>Built a responsive React and TypeScript interface and integrated MySQL, API validation, automated backend tests using pytest, and Swagger UI docs.</li>
+              </ul>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Python 3.13</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">Pydantic</span><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">MySQL</span><span class="tag">JWT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI / GenAI Portfolio -->
+    <section id="ai-portfolio">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Open Source &amp; Applied AI</div>
+          <h2 class="section-title">AI / GenAI Portfolio</h2>
+        </div>
+        <div class="ai-grid">
+          <article class="ai-card">
+            <div>
+              <h3>Laravel AI Search Chat Demo</h3>
+              <p>
+                Natural-language data search using Laravel AI SDK, with query guardrails, tenant isolation, role-aware access, PII protection, audit logging, and automated evaluation.
+              </p>
+            </div>
+            <a class="repo-link" href="https://github.com/kannantncbe/laravel-chat-demo" target="_blank" rel="noopener noreferrer">
+              github.com/kannantncbe/laravel-chat-demo &rarr;
+            </a>
+          </article>
+
+          <article class="ai-card">
+            <div>
+              <h3>Laravel RAG Demo</h3>
+              <p>
+                Document upload and extraction, chunking, Voyage AI embeddings, PostgreSQL/pgvector similarity search, queued processing, and configurable LLM providers.
+              </p>
+            </div>
+            <a class="repo-link" href="https://github.com/kannantncbe/laravel-rag-demo" target="_blank" rel="noopener noreferrer">
+              github.com/kannantncbe/laravel-rag-demo &rarr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Contact -->
+    <section id="education">
+      <div class="container">
+        <div class="two-col">
+          <div class="info-card">
+            <div class="section-header" style="margin-bottom: 18px;">
+              <div class="section-kicker">Academic Background</div>
+              <h2 class="section-title">Education</h2>
+            </div>
+            <div class="edu-item">
+              <p class="edu-degree">Master of Computer Applications (MCA)</p>
+              <p class="edu-school">Indira Gandhi National Open University &middot; 2004</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-degree">B.Sc. Computer Science</p>
+              <p class="edu-school">Thiagarajar College, Madurai Kamaraj University &middot; 1999</p>
+            </div>
+          </div>
+
+          <div class="info-card" id="contact">
+            <div class="section-header" style="margin-bottom: 18px;">
+              <div class="section-kicker">Get In Touch</div>
+              <h2 class="section-title">Contact</h2>
+            </div>
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div>
+                  <span class="label">Phone</span>
+                  <a href="tel:+919940227556">+91 99402 27556</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="+919940227556">Copy</button>
+              </li>
+              <li class="contact-item">
+                <div>
+                  <span class="label">Gmail</span>
+                  <a href="mailto:kannan.tncbe@gmail.com">kannan.tncbe@gmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="kannan.tncbe@gmail.com">Copy</button>
+              </li>
+              <li class="contact-item">
+                <div>
+                  <span class="label">Email</span>
+                  <a href="mailto:kannan.tn@hotmail.com">kannan.tn@hotmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="kannan.tn@hotmail.com">Copy</button>
+              </li>
+              <li class="contact-item">
+                <div>
+                  <span class="label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/nannusamykannan" target="_blank" rel="noopener noreferrer">linkedin.com/in/nannusamykannan</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <div>
+                  <span class="label">GitHub</span>
+                  <a href="https://github.com/kannantncbe" target="_blank" rel="noopener noreferrer">github.com/kannantncbe</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> T.N. Kannan &middot; Built for GitHub Pages
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.setAttribute('data-theme', 'dark');
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      menuToggle.addEventListener('click', function () {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-copy');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(val).then(function () {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () {
+              btn.textContent = orig;
+            }, 1500);
+          });
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
